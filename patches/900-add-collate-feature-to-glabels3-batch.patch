@@ -9,8 +9,11 @@ Description: Port missing collate feature and flag from glabels-3 to batch
 Author: Martin Brozkeff Malec <martin@brozkeff.net>
 
 Origin: other
-Last-Update: 2024-04-19
+Forwarded: https://github.com/j-evins/glabels-gtk/pull/45
+Last-Update: 2026-06-16
 
+Index: glabels-3.4.1/src/glabels-batch.c
+===================================================================
 --- glabels-3.4.1.orig/src/glabels-batch.c
 +++ glabels-3.4.1/src/glabels-batch.c
 @@ -44,6 +44,7 @@ static gint     n_sheets         = 1;

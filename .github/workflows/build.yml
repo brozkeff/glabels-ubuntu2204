@@ -24,7 +24,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             apt-utils ca-certificates curl devscripts dpkg-dev equivs \
-            libdistro-info-perl
+            libdistro-info-perl quilt
 
       - name: Download Ubuntu source
         run: |
@@ -42,9 +42,13 @@ jobs:
       - name: Unpack and patch source
         run: |
           dpkg-source -x build/source/glabels_${VERSION}.dsc build/glabels-3.4.1
-          cp patch/900-add-collate-feature-to-glabels3-batch.patch build/glabels-3.4.1/debian/patches/
-          printf '%s\n' 900-add-collate-feature-to-glabels3-batch.patch >> build/glabels-3.4.1/debian/patches/series
+          while IFS= read -r patch; do
+            case "$patch" in ''|\#*) continue ;; esac
+            cp "patches/$patch" build/glabels-3.4.1/debian/patches/
+            printf '%s\n' "$patch" >> build/glabels-3.4.1/debian/patches/series
+          done < patches/series
           cd build/glabels-3.4.1
+          QUILT_PATCHES=debian/patches quilt push -a
           dch --local '+brozkeff' --distribution jammy --force-distribution \
             'Add glabels-3-batch --collate support.'
           test "$(dpkg-parsechangelog -S Version)" = "$BROZKEFF_VERSION"

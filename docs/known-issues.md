@@ -7,4 +7,4 @@ already contains a Pango/Cairo workaround in `src/label-text.c`, but this repo
 does not add another patch without a proven fix.
 
 If a small, tested patch is found later, add it as a normal quilt patch under
-`patch/` and append it to `debian/patches/series` in the workflow.
+`patches/` and list it in `patches/series`.

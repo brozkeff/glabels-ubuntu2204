@@ -45,6 +45,9 @@ and `index.html`.
 
 No local build is required.
 
+Custom patches live in `patches/` and are applied in `patches/series` order.
+Add new quilt patches there with numeric prefixes and list them in `series`.
+
 ## Notes
 
 Ubuntu's package already builds with GNU `barcode`, which provides the EAN,
