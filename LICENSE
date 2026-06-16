@@ -1,0 +1,9 @@
+GPL-3.0-or-later
+
+This repository carries packaging automation and patches for gLabels 3, which
+is distributed under the GNU General Public License version 3 or later.
+
+See the upstream source package copyright data in `source/` and the canonical
+GPL-3.0 text at:
+
+https://www.gnu.org/licenses/gpl-3.0.txt

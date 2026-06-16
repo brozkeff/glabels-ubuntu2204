@@ -1,0 +1,100 @@
+name: Build patched gLabels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    env:
+      VERSION: 3.4.1-3
+      BROZKEFF_VERSION: 3.4.1-3+brozkeff1
+      SOURCE_BASE: https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/glabels/3.4.1-3
+      DEBFULLNAME: Brozkeff
+      DEBEMAIL: martin@brozkeff.net
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            apt-utils ca-certificates curl devscripts dpkg-dev equivs \
+            libdistro-info-perl
+
+      - name: Download Ubuntu source
+        run: |
+          mkdir -p build/source
+          cd build/source
+          curl -fsSLO "$SOURCE_BASE/glabels_${VERSION}.dsc"
+          curl -fsSLO "$SOURCE_BASE/glabels_3.4.1.orig.tar.xz"
+          curl -fsSLO "$SOURCE_BASE/glabels_${VERSION}.debian.tar.xz"
+          sha256sum -c <<'EOF'
+          9d99a8a5aa24d8afb18f02a539de80d6d00c2f2bcbba533b8a97040aca7341b8  glabels_3.4.1-3.dsc
+          18e457298abb1c617187361109eeae769317686303fc07726af31e11519c5938  glabels_3.4.1.orig.tar.xz
+          7b3a6decf30370e1b46dc0df9264638616603bd957246d74248d589fc9e4e6db  glabels_3.4.1-3.debian.tar.xz
+          EOF
+
+      - name: Unpack and patch source
+        run: |
+          dpkg-source -x build/source/glabels_${VERSION}.dsc build/glabels-3.4.1
+          cp patch/900-add-collate-feature-to-glabels3-batch.patch build/glabels-3.4.1/debian/patches/
+          printf '%s\n' 900-add-collate-feature-to-glabels3-batch.patch >> build/glabels-3.4.1/debian/patches/series
+          cd build/glabels-3.4.1
+          dch --local '+brozkeff' --distribution jammy --force-distribution \
+            'Add glabels-3-batch --collate support.'
+          test "$(dpkg-parsechangelog -S Version)" = "$BROZKEFF_VERSION"
+
+      - name: Install build dependencies
+        run: |
+          cd build/glabels-3.4.1
+          sudo mk-build-deps --install --remove --tool 'apt-get -y --no-install-recommends' debian/control
+
+      - name: Build binary packages
+        run: |
+          cd build/glabels-3.4.1
+          dpkg-buildpackage -us -uc -b
+          ls -lh ../*.deb
+
+      - name: Prepare APT repository
+        run: |
+          repo="$RUNNER_TEMP/apt-repo"
+          mkdir -p "$repo/pool/main/g/glabels"
+          cp build/*.deb "$repo/pool/main/g/glabels/"
+          cd "$repo"
+          dpkg-scanpackages pool /dev/null > Packages
+          gzip -9fk Packages
+          apt-ftparchive release . > Release
+          cat > index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <title>gLabels Ubuntu 22.04 patched APT repo</title>
+          <h1>gLabels Ubuntu 22.04 patched APT repo</h1>
+          <p>Packages here rebuild Ubuntu gLabels 3.4.1-3 with the glabels-3-batch collate patch.</p>
+          <pre>echo "deb [trusted=yes arch=amd64] https://brozkeff.github.io/glabels-ubuntu2204/ ./" | sudo tee /etc/apt/sources.list.d/brozkeff-glabels.list
+          sudo apt update
+          sudo apt install glabels glabels-data</pre>
+          <ul>
+            <li><a href="Packages">Packages</a></li>
+            <li><a href="Packages.gz">Packages.gz</a></li>
+            <li><a href="Release">Release</a></li>
+            <li><a href="pool/">pool/</a></li>
+          </ul>
+          </html>
+          EOF
+          grep -q 'pool/main/g/glabels/' Packages
+          test -s Packages.gz
+          test -s Release
+
+      - name: Publish gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ${{ runner.temp }}/apt-repo
+          force_orphan: false
