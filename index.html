@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>gLabels Ubuntu 22.04 patched APT repo</title>
+<h1>gLabels Ubuntu 22.04 patched APT repo</h1>
+<p>Packages here rebuild Ubuntu gLabels 3.4.1-3 with the glabels-3-batch collate patch.</p>
+<pre>echo "deb [trusted=yes arch=amd64] https://brozkeff.github.io/glabels-ubuntu2204/ ./" | sudo tee /etc/apt/sources.list.d/brozkeff-glabels.list
+sudo apt update
+sudo apt install glabels glabels-data</pre>
+<ul>
+  <li><a href="Packages">Packages</a></li>
+  <li><a href="Packages.gz">Packages.gz</a></li>
+  <li><a href="Release">Release</a></li>
+  <li><a href="pool/">pool/</a></li>
+</ul>
+</html>

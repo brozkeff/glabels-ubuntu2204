@@ -1,0 +1,73 @@
+Package: glabels
+Version: 3.4.1-3+brozkeff1
+Architecture: amd64
+Maintainer: Jakob Haufe <sur5r@debian.org>
+Installed-Size: 1389
+Pre-Depends: dpkg (>= 1.15.6~)
+Depends: glabels-data (= 3.4.1-3+brozkeff1), barcode (>= 0.99), libc6 (>= 2.34), libcairo2 (>= 1.10.0), libebook-1.2-20 (>= 3.17), libebook-contacts-1.2-3 (>= 3.16.2), libedataserver-1.2-26 (>= 3.17), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0 (>= 2.37.3), libgtk-3-0 (>= 3.0.9), libiec16022-0 (>= 0.2.4), libpango-1.0-0 (>= 1.28.1), libpangocairo-1.0-0 (>= 1.28.1), libqrencode4 (>= 3.2.0), librsvg2-2 (>= 2.32.0), libxml2 (>= 2.7.8)
+Recommends: evince | atril
+Suggests: evolution-data-server
+Provides: libglabels5
+Filename: pool/main/g/glabels/glabels_3.4.1-3+brozkeff1_amd64.deb
+Size: 480508
+MD5sum: d87e7351b1f8b97607ea4668439ddef3
+SHA1: 23490d3eb79845bfdadb71d464a511566371ba24
+SHA256: 87387cae687cf9f528b7a9210908975bfb7bc8fc0133016af2d89faa8978fbba
+Section: gnome
+Priority: optional
+Homepage: http://glabels.org/
+Description: label, business card and media cover creation program for GNOME
+ gLabels is a lightweight program for creating labels, barcodes, business
+ cards and media covers for the GNOME desktop environment. It is designed to
+ work with various laser/ink-jet peel-off label and business card sheets that
+ you'll find at most office supply stores.
+ .
+ gLabels also supports mail merge from sources such as CSV files, vCards and
+ Evolution data servers.
+
+Package: glabels-data
+Source: glabels
+Version: 3.4.1-3+brozkeff1
+Architecture: all
+Maintainer: Jakob Haufe <sur5r@debian.org>
+Installed-Size: 7146
+Pre-Depends: dpkg (>= 1.15.6~)
+Depends: gnome-desktop3-data, dconf-gsettings-backend | gsettings-backend
+Filename: pool/main/g/glabels/glabels-data_3.4.1-3+brozkeff1_all.deb
+Size: 2920424
+MD5sum: 4b44fcd52a8e04074d76b5dc3f0bbc3c
+SHA1: d0d25d3621530bd824567a52f45117e69fa4afa5
+SHA256: 90b248a786cb5adb05b22ba4e2f55247fea09e19d73891399206c1ea38229957
+Section: gnome
+Priority: optional
+Homepage: http://glabels.org/
+Description: data files for gLabels
+ gLabels is a lightweight program for creating labels, barcodes, business
+ cards and media covers for the GNOME desktop environment.
+ .
+ This package contains gLabel's default set of label, business card and media
+ cover templates.
+
+Package: glabels-dev
+Source: glabels
+Version: 3.4.1-3+brozkeff1
+Architecture: amd64
+Maintainer: Jakob Haufe <sur5r@debian.org>
+Installed-Size: 947
+Pre-Depends: dpkg (>= 1.15.6~)
+Depends: glabels (= 3.4.1-3+brozkeff1), glabels-data (= 3.4.1-3+brozkeff1), libglib2.0-dev, libxml2-dev
+Filename: pool/main/g/glabels/glabels-dev_3.4.1-3+brozkeff1_amd64.deb
+Size: 253624
+MD5sum: 2384454717c77c01a51d9713cedf0d07
+SHA1: 39af8ffa8f26a87b1dda8be31dbdb3011b54712b
+SHA256: 0c718a489654bab86b2dda56f7adf9428f8c5f03ca466e6001045a1647e766a1
+Section: devel
+Priority: optional
+Homepage: http://glabels.org/
+Description: development documentation and library files for gLabels
+ gLabels is a lightweight program for creating labels, barcodes, business
+ cards and media covers for the GNOME desktop environment.
+ .
+ This package provides the development environment for libglabels,
+ which is meant to facilitate 3rd party use of glabels templates.
+
