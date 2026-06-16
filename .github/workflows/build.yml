@@ -56,12 +56,15 @@ jobs:
       - name: Install build dependencies
         run: |
           cd build/glabels-3.4.1
-          sudo mk-build-deps --install --remove --tool 'apt-get -y --no-install-recommends' debian/control
+          sudo mk-build-deps --install --remove --tool 'apt-get -y' debian/control
 
       - name: Build binary packages
         run: |
           cd build/glabels-3.4.1
           dpkg-buildpackage -us -uc -b
+          grep -q '^#define HAVE_LIBBARCODE 1' config.h
+          grep -q '^#define HAVE_LIBQRENCODE 1' config.h
+          grep -q '^#define HAVE_LIBIEC16022 1' config.h
           ls -lh ../*.deb
 
       - name: Prepare APT repository
